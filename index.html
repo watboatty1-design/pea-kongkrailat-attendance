@@ -13,69 +13,80 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
     :root {
-      --pea-purple: #6a1b9a;
-      --pea-purple-dark: #4a0e78;
-      --pea-purple-light: #f3e5f5;
-      --pea-purple-soft: #faf5ff;
-      --pea-gold: #d97706;
-      --bg: #f5f3f7;
-      --card: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-      --green: #16a34a;
-      --green-hover: #15803d;
-      --red: #dc2626;
-      --red-hover: #b91c1c;
+      --pea-purple: #7026a5;
+      --pea-purple-dark: #42106d;
+      --pea-purple-light: #f0e6fa;
+      --pea-purple-soft: #faf7ff;
+      --bg: #f6f4fa;
+      --text: #211b2b;
+      --muted: #777184;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
+      min-height: 100vh;
       font-family: "Prompt", "Sarabun", sans-serif;
-      background: var(--bg);
+      background:
+        radial-gradient(ellipse at 8% 0%, rgba(160, 110, 210, .13), transparent 34rem),
+        radial-gradient(ellipse at 100% 22%, rgba(224, 190, 244, .20), transparent 28rem),
+        var(--bg);
       color: var(--text);
       line-height: 1.5;
+      letter-spacing: .05px;
     }
 
-    /* แถบหัวเว็บองค์กร PEA */
+    button, input, select { font: inherit; }
+    button { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 3px solid rgba(112, 38, 165, .22);
+      outline-offset: 2px;
+    }
+
     .topbar {
-      background: linear-gradient(135deg, var(--pea-purple-dark) 0%, var(--pea-purple) 100%);
+      position: relative;
+      padding: 17px 24px;
       color: #ffffff;
-      padding: 14px 20px;
-      box-shadow: 0 4px 12px rgba(74, 14, 120, 0.2);
-      border-bottom: 4px solid #f59e0b;
+      background: linear-gradient(112deg, #351052 0%, #61218f 55%, #7d36ad 100%);
+      box-shadow: 0 10px 30px rgba(57, 22, 83, .18);
+    }
+
+    .topbar::after {
+      content: "";
+      position: absolute;
+      height: 3px;
+      left: 0; right: 0; bottom: 0;
+      background: linear-gradient(90deg, #f6c66b, #ffe5a8, #e9b95f);
     }
 
     .topbar-inner {
-      max-width: 1080px;
+      max-width: 1180px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 18px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 13px;
     }
 
     .brand-logo {
-      width: 54px;
-      height: 54px;
+      width: 58px;
+      height: 58px;
       background: #ffffff;
       border-radius: 50%;
-      padding: 4px;
+      padding: 5px;
+      border: 1px solid rgba(255,255,255,.65);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 5px 16px rgba(0,0,0,.18);
       flex-shrink: 0;
       overflow: hidden;
     }
@@ -88,212 +99,173 @@
 
     .brand-title h1 {
       margin: 0;
-      font-size: 18px;
+      font-size: clamp(15px, 2vw, 19px);
       font-weight: 600;
-      letter-spacing: 0.2px;
     }
 
     .brand-title p {
       margin: 2px 0 0;
-      font-size: 13px;
-      color: #f3e8ff;
+      font-size: 12px;
+      color: #eadcf5;
     }
 
     .nav-tabs {
+      margin-left: auto;
       display: flex;
-      gap: 8px;
+      align-items: center;
     }
 
-    .nav-btn {
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      background: rgba(255, 255, 255, 0.12);
-      color: #ffffff;
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 500;
+    .admin-icon-btn {
+      width: 46px; height: 46px; padding: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255,255,255,.72);
+      color: #fff;
+      background: linear-gradient(145deg, rgba(255,255,255,.22), rgba(255,255,255,.08));
+      box-shadow: 0 5px 16px rgba(24,8,39,.22), inset 0 1px 0 rgba(255,255,255,.22);
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
     }
 
-    .nav-btn:hover {
-      background: rgba(255, 255, 255, 0.25);
+    .admin-icon-btn svg {
+      width: 23px; height: 23px; fill: none; stroke: currentColor;
+      stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
     }
 
-    .nav-btn.active {
-      background: #ffffff;
-      color: var(--pea-purple-dark);
-      font-weight: 600;
-      border-color: #ffffff;
+    .admin-icon-btn:hover {
+      transform: translateY(-2px);
+      background: rgba(255,255,255,.28);
+      box-shadow: 0 8px 20px rgba(24,8,39,.28), 0 0 0 4px rgba(255,255,255,.12);
+    }
+
+    .admin-icon-btn.active {
+      color: #552078;
+      background: #fff;
+      border-color: #fff;
+      box-shadow: 0 0 0 4px rgba(255,255,255,.17), 0 7px 18px rgba(24,8,39,.2);
     }
 
     .container {
-      max-width: 1080px;
-      margin: 24px auto;
-      padding: 0 16px 48px;
+      max-width: 1180px;
+      margin: 32px auto;
+      padding: 0 20px 48px;
     }
 
-    .view-section {
-      display: none;
-    }
-
-    .view-section.active {
-      display: block;
-    }
+    .view-section { display: none; }
+    .view-section.active { display: block; }
 
     .card {
-      background: var(--card);
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: 0 4px 16px rgba(106, 27, 154, 0.06);
-      border: 1px solid #ede9fe;
-      margin-bottom: 20px;
+      padding: clamp(19px, 3vw, 30px);
+      border: 1px solid rgba(225, 214, 237, .9);
+      border-radius: 22px;
+      background: rgba(255,255,255,.94);
+      box-shadow: 0 12px 34px rgba(55, 26, 78, .07), 0 2px 7px rgba(55,26,78,.025);
+      margin-bottom: 24px;
     }
 
-    /* ================= หน้าพนักงาน ================= */
     .emp-wrapper {
-      max-width: 580px;
+      max-width: 650px;
       margin: 0 auto;
     }
 
-    .qr-sim-strip {
-      display: none;
-      background: var(--pea-purple-soft);
-      border: 1px dashed #c084fc;
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 18px;
+    .emp-wrapper > .card {
+      overflow: hidden;
+      position: relative;
     }
 
-    .qr-sim-strip label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--pea-purple-dark);
-      margin-bottom: 6px;
-    }
-
-    .emp-select {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid #d8b4fe;
-      font-family: inherit;
-      font-size: 14px;
-      background: #ffffff;
-      color: var(--text);
+    .emp-wrapper > .card::before {
+      content: "";
+      position: absolute; top: 0; left: 0; right: 0; height: 5px;
+      background: linear-gradient(90deg, #572080, #a66bd0, #e4c18b);
     }
 
     .checkin-hero {
       text-align: center;
-      padding: 10px 0 6px;
+      padding: 12px 2px 4px;
     }
 
     .emp-dept-pill {
       display: inline-block;
-      background: var(--pea-purple-light);
-      color: var(--pea-purple-dark);
-      font-size: 14px;
-      font-weight: 600;
-      padding: 5px 16px;
+      padding: 7px 17px;
       border-radius: 999px;
+      border: 1px solid #e6d4f4;
+      background: linear-gradient(135deg, #f7effd, #eee2f8);
+      color: var(--pea-purple-dark);
+      font-size: 12px;
+      font-weight: 600;
       margin-bottom: 10px;
     }
 
     .emp-hero-name {
-      font-size: 28px;
+      margin: 9px 0 21px;
+      font-size: clamp(23px, 5vw, 30px);
       font-weight: 700;
-      color: #111827;
-      margin: 4px 0 16px;
+      color: #2c183b;
     }
 
     .clock-box {
-      background: #faf5ff;
-      border: 1px solid #e9d5ff;
-      border-radius: 14px;
-      padding: 14px;
+      padding: 20px 16px;
+      border: 1px solid #e8d9f4;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #fbf8ff, #f3eafa);
+      box-shadow: inset 0 1px 0 #fff;
       margin-bottom: 14px;
     }
 
-    .clock-date {
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .clock-time {
-      font-size: 32px;
-      font-weight: 700;
-      color: var(--pea-purple);
-      letter-spacing: 0.5px;
-    }
+    .clock-date { font-size: 14px; color: var(--muted); }
+    .clock-time { margin-top: 4px; font-size: clamp(30px, 7vw, 39px); font-weight: 700; color: var(--pea-purple); letter-spacing: 1px; }
 
     .gps-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       font-size: 13px;
-      padding: 6px 14px;
+      padding: 8px 15px;
       border-radius: 999px;
       background: #f3f4f6;
+      border: 1px solid #e8e5ec;
       color: #374151;
       margin-bottom: 20px;
     }
 
-    .gps-pill.ok {
-      background: #dcfce7;
-      color: #166534;
-    }
-
-    .gps-pill.err {
-      background: #fee2e2;
-      color: #991b1b;
-    }
+    .gps-pill.ok { background: #dcfce7; color: #166534; border-color: #b8e8ce; }
+    .gps-pill.err { background: #fee2e2; color: #991b1b; border-color: #f2c5ca; }
 
     .big-btn-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 14px;
+      gap: 13px;
     }
 
     .btn-action {
       border: none;
-      border-radius: 16px;
+      min-height: 76px;
+      border-radius: 17px;
       padding: 20px 14px;
-      font-family: inherit;
-      font-size: 20px;
+      font-size: 17px;
       font-weight: 700;
       color: #ffffff;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-      transition: transform 0.1s ease, filter 0.15s ease;
+      box-shadow: 0 8px 18px rgba(25, 20, 32, .12);
+      transition: transform .18s, box-shadow .18s, filter .18s;
     }
 
-    .btn-action:active {
-      transform: scale(0.98);
-    }
-
-    .btn-checkin {
-      background: linear-gradient(135deg, #22c55e, #15803d);
-    }
-
-    .btn-leave {
-      background: linear-gradient(135deg, #ef4444, #b91c1c);
-    }
+    .btn-action:hover { transform: translateY(-2px); box-shadow: 0 12px 22px rgba(25,20,32,.16); filter: saturate(1.08); }
+    .btn-action:active { transform: scale(0.98); }
+    .btn-checkin { background: linear-gradient(135deg, #20ad72, #087c4d); }
+    .btn-leave { background: linear-gradient(135deg, #ed6871, #c93649); }
 
     .leave-drawer {
       display: none;
       margin-top: 18px;
-      padding: 18px;
-      border-radius: 14px;
+      padding: 20px;
+      border-radius: 17px;
       background: #fff5f5;
       border: 1px solid #fecaca;
       text-align: left;
     }
 
-    .leave-drawer.show {
-      display: block;
-    }
+    .leave-drawer.show { display: block; }
 
     .chip-group {
       display: flex;
@@ -307,25 +279,30 @@
       background: #ffffff;
       color: #991b1b;
       border-radius: 999px;
-      padding: 6px 12px;
-      font-family: inherit;
+      padding: 8px 14px;
       font-size: 13px;
       cursor: pointer;
+      transition: background .18s, transform .18s;
     }
 
-    .chip-btn:hover {
-      background: #fee2e2;
-    }
+    .chip-btn:hover { background: #fee2e2; transform: translateY(-1px); }
 
-    .input-field {
+    .input-field, .dept-filter-bar select {
       width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #d1d5db;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 14px;
-      margin-bottom: 10px;
+      min-height: 45px;
+      padding: 11px 14px;
+      border: 1px solid #ddd4e7;
+      border-radius: 12px;
       background: #ffffff;
+      color: var(--text);
+      margin-bottom: 10px;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    .input-field:focus, .dept-filter-bar select:focus {
+      outline: none;
+      border-color: #9b68c1;
+      box-shadow: 0 0 0 4px rgba(112,38,165,.10);
     }
 
     .status-alert {
@@ -337,23 +314,10 @@
       font-weight: 500;
     }
 
-    .status-alert.show {
-      display: block;
-    }
+    .status-alert.show { display: block; }
+    .status-alert.ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .status-alert.err { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
 
-    .status-alert.ok {
-      background: #dcfce7;
-      color: #166534;
-      border: 1px solid #86efac;
-    }
-
-    .status-alert.err {
-      background: #fee2e2;
-      color: #991b1b;
-      border: 1px solid #fca5a5;
-    }
-
-    /* ================= หน้ากระดาษเซ็นลายเซ็น ================= */
     .sign-modal-backdrop {
       display: none;
       position: fixed;
@@ -365,9 +329,7 @@
       padding: 16px;
     }
 
-    .sign-modal-backdrop.show {
-      display: flex;
-    }
+    .sign-modal-backdrop.show { display: flex; }
 
     .sign-sheet-card {
       width: 100%;
@@ -375,37 +337,21 @@
       background: #ffffff;
       border-radius: 18px;
       padding: 20px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
-      border-top: 6px solid var(--pea-purple);
+      border: 1px solid #eadcf3;
+      border-top: 6px solid #7026a5;
+      box-shadow: 0 25px 75px rgba(20,10,30,.28);
     }
 
-    .sign-sheet-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .sign-sheet-title {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--pea-purple-dark);
-    }
-
-    .sign-sheet-sub {
-      font-size: 13px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
+    .sign-sheet-header { margin-bottom: 12px; }
+    .sign-sheet-title { margin: 0; font-size: 18px; font-weight: 700; color: var(--pea-purple-dark); }
+    .sign-sheet-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
 
     .sign-canvas-wrap {
       position: relative;
       width: 100%;
       height: 230px;
-      background: #ffffff;
-      border: 2px solid #c084fc;
+      background: #fdfbff;
+      border: 2px solid #c49bdd;
       border-radius: 14px;
       overflow: hidden;
       margin-bottom: 14px;
@@ -438,9 +384,11 @@
       gap: 8px;
     }
 
+    .sign-btn-row button { min-height: 42px; }
+
     .sig-thumb {
-      max-height: 36px;
-      max-width: 110px;
+      max-width: 95px;
+      max-height: 38px;
       object-fit: contain;
       display: block;
       margin: 0 auto;
@@ -448,45 +396,107 @@
 
     /* ================= หน้าแอดมิน ================= */
     .admin-auth-box {
-      max-width: 440px;
-      margin: 24px auto;
+      position: relative;
+      max-width: 470px;
+      margin: clamp(28px, 6vh, 62px) auto;
+      padding: 42px clamp(24px, 5vw, 44px) 36px;
+      overflow: hidden;
+      border: 1px solid #e8dcef;
+      border-radius: 26px;
+      background: linear-gradient(155deg, #fff 0%, #fff 62%, #fbf7ff 100%);
+      box-shadow: 0 24px 65px rgba(65, 25, 91, .13), 0 4px 12px rgba(65,25,91,.04);
     }
 
-    .admin-auth-box.centered {
+    #adminLoginCard.admin-auth-box {
+      isolation: isolate;
+      width: min(100%, 470px);
+      margin: clamp(34px, 7vh, 76px) auto 0;
+      padding: 42px clamp(24px, 5vw, 46px) 34px;
       text-align: center;
+      border: 1px solid #d9c5eb;
+      background:
+        radial-gradient(circle at 100% 0%, rgba(174,125,211,.15), transparent 34%),
+        linear-gradient(145deg, #fff 0%, #fcf9ff 100%);
     }
 
-    .auth-sub-actions {
-      margin-top: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+    #adminLoginCard::before {
+      content: "";
+      position: absolute; z-index: -1;
+      inset: 7px;
+      border: 1px solid rgba(129,75,164,.14);
+      border-radius: 20px;
+      pointer-events: none;
     }
+
+    #adminLoginCard::after {
+      content: "";
+      position: absolute; top: 0; left: 0; right: 0; height: 6px;
+      background: linear-gradient(90deg, #4c176f, #9b61c4 55%, #e8c58e);
+    }
+
+    #adminLoginCard h2 {
+      margin: 4px 0 9px;
+      color: #4d176d;
+      font-size: clamp(21px, 3vw, 25px);
+      font-weight: 800;
+      letter-spacing: -.35px;
+    }
+
+    .admin-login-mark {
+      display: flex; align-items: center; justify-content: center;
+      width: 66px; height: 66px; margin: 4px auto 18px;
+      border-radius: 21px;
+      color: #fff;
+      background: linear-gradient(145deg, #4d176d, #9256b8);
+      box-shadow: 0 9px 20px rgba(89,36,121,.24), inset 0 1px 0 rgba(255,255,255,.25);
+    }
+
+    .admin-login-mark svg {
+      width: 33px; height: 33px; fill: none; stroke: currentColor;
+      stroke-width: 1.55; stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    #adminLoginCard > p {
+      margin: 0 0 27px;
+      line-height: 1.7;
+      color: #786b83;
+      font-size: 13px;
+    }
+
+    #adminLoginCard .input-field {
+      min-height: 52px;
+      margin: 0 0 15px;
+      padding: 0 17px;
+      border: 1.5px solid #d9c9e6;
+      border-radius: 13px;
+      background: rgba(255,255,255,.9);
+      color: #33233f;
+    }
+
+    .auth-sub-actions { margin-top: 19px; }
 
     .btn-link-purple {
-      background: var(--pea-purple-soft);
-      color: var(--pea-purple-dark);
-      border: 1px solid #d8b4fe;
+      background: #faf6fe;
+      color: #744295;
+      border: 1px solid #e4d5ef;
       padding: 10px 14px;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 14px;
+      border-radius: 12px;
+      font-size: 13px;
       font-weight: 500;
       cursor: pointer;
       width: 100%;
+      transition: background .18s, border-color .18s, color .18s;
     }
 
-    .btn-link-purple:hover {
-      background: var(--pea-purple-light);
-    }
+    .btn-link-purple:hover { background: #f1e7fa; color: #4c176f; border-color: #d3b9e7; }
 
     .field-label {
       display: block;
       text-align: left;
       font-size: 13px;
-      font-weight: 500;
-      color: #374151;
-      margin-bottom: 4px;
+      font-weight: 600;
+      color: #4c4057;
+      margin-bottom: 7px;
     }
 
     .section-header {
@@ -496,68 +506,65 @@
       flex-wrap: wrap;
       gap: 12px;
       margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 2px solid var(--pea-purple-light);
+      padding-bottom: 15px;
+      border-bottom: 1px solid #eee6f4;
     }
 
     .section-header h2 {
       margin: 0;
-      font-size: 19px;
-      color: var(--pea-purple-dark);
+      font-size: clamp(17px, 2.5vw, 20px);
+      color: #42106d;
     }
 
     .btn-purple {
-      background: var(--pea-purple);
+      background: linear-gradient(110deg, #592080, #7836a3);
       color: #ffffff;
       border: none;
-      padding: 10px 18px;
-      border-radius: 10px;
-      font-family: inherit;
+      padding: 11px 18px;
+      border-radius: 12px;
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
+      box-shadow: 0 5px 12px rgba(91,37,129,.13);
+      transition: transform .18s, background .18s;
     }
 
-    .btn-purple:hover {
-      background: var(--pea-purple-dark);
-    }
+    .btn-purple:hover { background: linear-gradient(110deg, #42106d, #68278f); transform: translateY(-1px); }
 
     .btn-outline {
       background: #ffffff;
       color: var(--pea-purple-dark);
-      border: 1px solid #c084fc;
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-family: inherit;
+      border: 1px solid #d9c8e7;
+      padding: 9px 15px;
+      border-radius: 11px;
       font-size: 13px;
       font-weight: 500;
       cursor: pointer;
+      transition: background .18s, border-color .18s;
     }
 
-    .btn-outline:hover {
-      background: var(--pea-purple-soft);
-    }
+    .btn-outline:hover { background: #f8f2fc; border-color: #b994d1; }
 
     .add-emp-form {
       display: grid;
       grid-template-columns: 1fr 1fr auto;
-      gap: 10px;
+      align-items: start;
+      gap: 12px;
       margin-bottom: 18px;
     }
 
-    .add-emp-form .input-field {
-      margin-bottom: 0;
-    }
+    .add-emp-form .input-field { margin-bottom: 0; }
+    .add-emp-form .btn-purple { min-height: 45px; white-space: nowrap; }
 
     .dept-filter-bar {
       display: flex;
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
-      background: var(--pea-purple-soft);
-      border: 1px solid #e9d5ff;
+      background: #faf7fd;
+      border: 1px solid #eadcf3;
       padding: 12px 14px;
-      border-radius: 12px;
+      border-radius: 14px;
       margin-bottom: 16px;
     }
 
@@ -568,45 +575,49 @@
     }
 
     .dept-filter-bar select {
-      padding: 8px 12px;
-      border-radius: 8px;
-      border: 1px solid #c084fc;
-      font-family: inherit;
-      font-size: 14px;
-      background: #ffffff;
+      width: auto;
       min-width: 240px;
+      margin-bottom: 0;
+    }
+
+    .report-date-input {
+      min-height: 42px;
+      border: 1px solid #d9c8e7;
+      border-radius: 11px;
+      padding: 8px 11px;
+      color: #42106d;
+      background: #fff;
     }
 
     .qr-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 17px;
     }
 
     .qr-card {
-      border: 1px solid #e9d5ff;
-      border-radius: 14px;
-      padding: 14px;
+      border: 1px solid #eadcf3;
+      border-radius: 17px;
+      padding: 18px 15px;
       text-align: center;
-      background: #faf5ff;
+      background: linear-gradient(150deg, #fff, #faf6fe);
       display: flex;
       flex-direction: column;
       align-items: center;
+      transition: transform .2s, box-shadow .2s;
     }
+
+    .qr-card:hover { transform: translateY(-3px); box-shadow: 0 12px 25px rgba(62,27,85,.09); }
 
     .qr-box {
       background: #ffffff;
-      padding: 10px;
-      border-radius: 10px;
+      padding: 12px;
+      border-radius: 13px;
       border: 1px solid #e5e7eb;
       margin: 6px 0 8px;
     }
 
-    .qr-card-name {
-      font-weight: 600;
-      font-size: 15px;
-      color: #111827;
-    }
+    .qr-card-name { font-weight: 600; font-size: 15px; color: #111827; margin-top: 4px; }
 
     .qr-card-dept {
       font-size: 12px;
@@ -626,21 +637,19 @@
     }
 
     .btn-xs {
-      padding: 5px 9px;
+      padding: 7px 10px;
       font-size: 12px;
-      border-radius: 7px;
+      border-radius: 8px;
       border: 1px solid #d1d5db;
       background: #ffffff;
       cursor: pointer;
-      font-family: inherit;
+      transition: transform .18s, box-shadow .18s;
     }
 
-    .btn-xs.del {
-      color: #b91c1c;
-      border-color: #fecaca;
-      background: #fef2f2;
-    }
+    .btn-xs:hover { transform: translateY(-1px); box-shadow: 0 3px 8px rgba(0,0,0,.08); }
+    .btn-xs.del { color: #b91c1c; border-color: #fecaca; background: #fef2f2; }
 
+    /* ================= เอกสารและตาราง ================= */
     .doc-sheet {
       font-family: "Sarabun", sans-serif;
       color: #000000;
@@ -648,81 +657,57 @@
 
     .doc-head {
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 14px;
+      gap: 6px;
       margin-bottom: 14px;
       text-align: center;
     }
 
+    /* ขยายโลโก้หัวเอกสารให้ใหญ่ชัดเจน */
     .doc-head img {
-      width: 52px;
-      height: 52px;
+      width: 96px;
+      height: 96px;
       object-fit: contain;
     }
 
-    .doc-head h3 {
-      margin: 0;
-      font-size: 20px;
-      font-weight: 700;
-    }
-
-    .doc-head p {
-      margin: 2px 0 0;
-      font-size: 15px;
-    }
+    .doc-head h3 { margin: 0; font-size: 20px; font-weight: 700; }
+    .doc-head p { margin: 2px 0 0; font-size: 15px; }
 
     table.pea-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 15px;
+      font-size: 14px;
     }
 
     table.pea-table th,
     table.pea-table td {
       border: 1px solid #374151;
-      padding: 8px 10px;
+      padding: 8px 8px;
       vertical-align: middle;
     }
 
     table.pea-table th {
-      background: var(--pea-purple-light);
+      background: #f1e8f8;
       color: #2e1065;
       font-weight: 700;
       text-align: center;
     }
 
-    .text-center {
-      text-align: center;
-    }
+    table.pea-table tbody tr:nth-child(even) { background: #fcfaff; }
+    table.pea-table tbody tr:hover { background: #f7f0fc; }
 
-    .badge-st {
-      display: inline-block;
-      padding: 2px 10px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-    }
+    table.pea-table .col-no { width: 46px; text-align: center; white-space: nowrap; }
+    table.pea-table .col-name { white-space: nowrap; width: 1%; }
+    table.pea-table .col-dept { white-space: nowrap; width: 1%; }
+    table.pea-table .col-time { width: 78px; text-align: center; white-space: nowrap; }
+    table.pea-table .col-sig { width: 105px; text-align: center; }
 
-    .st-ok {
-      background: #dcfce7;
-      color: #166534;
-    }
+    /* ซ่อนคอลัมน์แผนกเมื่อเลือกแสดงเฉพาะแผนก */
+    table.pea-table.hide-dept .col-dept { display: none; }
 
-    .st-late {
-      background: #fef3c7;
-      color: #92400e;
-    }
-
-    .st-leave {
-      background: #fee2e2;
-      color: #991b1b;
-    }
-
-    .st-wait {
-      background: #f3f4f6;
-      color: #4b5563;
-    }
+    .text-center { text-align: center; }
 
     .admin-row-btns {
       display: flex;
@@ -731,47 +716,25 @@
       flex-wrap: wrap;
     }
 
-    .btn-mini-in {
-      background: #16a34a;
-      color: #fff;
-      border: none;
-      border-radius: 6px;
-      padding: 4px 8px;
-      font-size: 12px;
-      cursor: pointer;
-    }
-
-    .btn-mini-lv {
-      background: #dc2626;
-      color: #fff;
-      border: none;
-      border-radius: 6px;
-      padding: 4px 8px;
-      font-size: 12px;
-      cursor: pointer;
-    }
-
-    .btn-mini-clr {
-      background: #e5e7eb;
-      color: #374151;
-      border: none;
-      border-radius: 6px;
-      padding: 4px 8px;
-      font-size: 12px;
-      cursor: pointer;
-    }
+    .btn-mini-in { background: #16a34a; color: #fff; border: none; border-radius: 6px; padding: 4px 8px; font-size: 12px; cursor: pointer; }
+    .btn-mini-lv { background: #dc2626; color: #fff; border: none; border-radius: 6px; padding: 4px 8px; font-size: 12px; cursor: pointer; }
+    .btn-mini-clr { background: #e5e7eb; color: #374151; border: none; border-radius: 6px; padding: 4px 8px; font-size: 12px; cursor: pointer; }
 
     .doc-summary {
       margin-top: 12px;
       display: flex;
       flex-wrap: wrap;
-      gap: 18px;
+      padding: 14px 16px;
+      border: 1px solid #eee5f4;
+      border-radius: 13px;
+      background: #faf7fc;
+      gap: 10px 20px;
       font-size: 15px;
     }
 
-    /* ช่องเซ็นชื่อ 2 ฝั่ง ซ้าย - ขวา เว้นพื้นที่สำหรับลงชื่ออย่างเหมาะสม */
+    /* ช่องเซ็นชื่อ 2 ฝั่ง ซ้าย - ขวา ปรับให้จุดไข่ปลาอยู่ระดับเดียวกันเท่ากัน */
     .doc-sign-wrap {
-      margin-top: 72px;
+      margin-top: 80px;
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
@@ -779,494 +742,122 @@
     }
 
     .doc-sign-box {
-      width: 280px;
+      width: 260px;
       text-align: center;
       font-size: 15px;
-      line-height: 2;
+      line-height: 1.6;
     }
 
-    .doc-sign-box.left-edge {
-      text-align: left;
-    }
+    .doc-sign-box.left-edge { text-align: left; }
 
-    /* เว้นพื้นที่ว่างสำหรับเซ็นชื่อลายมือจริง */
     .doc-sign-title {
       font-weight: 700;
-      margin-bottom: 45px; /* เว้นบรรทัดช่องว่างขนาดใหญ่ให้มีที่เซ็น */
+      min-height: 48px;
+      margin-bottom: 50px;
     }
 
     @media (max-width: 720px) {
-      .add-emp-form {
-        grid-template-columns: 1fr;
-      }
-      .big-btn-grid {
-        grid-template-columns: 1fr;
-      }
+      .topbar { padding: 14px 15px 17px; }
+      .brand-logo { width: 48px; height: 48px; }
+      .container { margin: 20px auto; padding-inline: 13px; }
+      .card { border-radius: 18px; padding: 19px 16px; }
+      .add-emp-form { grid-template-columns: 1fr; }
+      .add-emp-form .btn-purple { white-space: normal; }
+      .big-btn-grid { grid-template-columns: 1fr; }
+      .dept-filter-bar { align-items: stretch; }
+      .dept-filter-bar select, .dept-filter-bar .report-date-input { min-width: 0; width: 100% !important; }
+      .doc-sheet { overflow-x: auto; }
+      table.pea-table { min-width: 820px; }
+      .doc-sign-wrap { gap: 20px; }
+      .doc-sign-box { width: 48%; }
+    }
+
+    /* ================= ตั้งค่าการปริ้น A4 เต็มแผ่น ไม่มีเส้นกรอบ/เงา ================= */
+    @page {
+      size: A4 portrait;
+      margin: 12mm 10mm;
     }
 
     @media print {
-      body {
-        background: #ffffff;
+      html, body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        min-height: auto !important;
       }
+
       .topbar,
       .no-print,
       .sign-modal-backdrop {
         display: none !important;
       }
-      .container {
-        max-width: 100%;
-        margin: 0;
-        padding: 0;
+
+      .container,
+      .view-section,
+      #adminDashboard,
+      .card,
+      .doc-sheet {
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        background: transparent !important;
+        overflow: visible !important;
       }
-      .card {
-        border: none;
-        box-shadow: none;
-        padding: 0;
-        margin: 0;
+
+      .card::before,
+      .card::after {
+        display: none !important;
       }
+
+      .doc-head img {
+        width: 96px !important;
+        height: 96px !important;
+      }
+
+      table.pea-table {
+        width: 100% !important;
+        min-width: 0 !important;
+        font-size: 13px !important;
+      }
+
+      table.pea-table th,
+      table.pea-table td {
+        padding: 6px 5px !important;
+        background: transparent !important;
+      }
+
       table.pea-table th {
         background: #f3e8ff !important;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
-      .badge-st {
+
+      table.pea-table .col-no { width: 38px !important; }
+      table.pea-table .col-time { width: 68px !important; }
+      table.pea-table .col-sig { width: 92px !important; }
+
+      .sig-thumb {
+        max-width: 80px;
+        max-height: 32px;
+      }
+
+      .doc-summary {
+        border: none !important;
         background: transparent !important;
-        color: #000000 !important;
-        padding: 0;
+        padding: 10px 0 !important;
+      }
+
+      /* เลื่อนโซนลงนามลงมาค่อนไปทางด้านล่างของกระดาษ A4 แบบพอดีๆ */
+      .doc-sign-wrap {
+        margin-top: 320px !important;
+        page-break-inside: avoid;
       }
     }
-
-    /* ===== Modern visual refresh: all screens ===== */
-    :root {
-      --pea-purple: #7026a5;
-      --pea-purple-dark: #42106d;
-      --pea-purple-light: #f0e6fa;
-      --pea-purple-soft: #faf7ff;
-      --bg: #f6f4fa;
-      --text: #211b2b;
-      --muted: #777184;
-      --border: #e9e2f0;
-      --green: #159b62;
-      --red: #dc4c5b;
-    }
-
-    body {
-      min-height: 100vh;
-      background:
-        radial-gradient(ellipse at 8% 0%, rgba(160, 110, 210, .13), transparent 34rem),
-        radial-gradient(ellipse at 100% 22%, rgba(224, 190, 244, .20), transparent 28rem),
-        var(--bg);
-      color: var(--text);
-      letter-spacing: .05px;
-    }
-
-    button, input, select { font: inherit; }
-    button { -webkit-tap-highlight-color: transparent; }
-    button:focus-visible, input:focus-visible, select:focus-visible {
-      outline: 3px solid rgba(112, 38, 165, .22);
-      outline-offset: 2px;
-    }
-
-    .topbar {
-      position: relative;
-      padding: 17px 24px;
-      border-bottom: 0;
-      background: linear-gradient(112deg, #351052 0%, #61218f 55%, #7d36ad 100%);
-      box-shadow: 0 10px 30px rgba(57, 22, 83, .18);
-    }
-    .topbar::after {
-      content: "";
-      position: absolute;
-      height: 3px;
-      left: 0; right: 0; bottom: 0;
-      background: linear-gradient(90deg, #f6c66b, #ffe5a8, #e9b95f);
-    }
-    .topbar-inner { max-width: 1180px; gap: 18px; }
-    .brand { gap: 13px; }
-    .brand-logo {
-      width: 58px; height: 58px;
-      padding: 5px;
-      border: 1px solid rgba(255,255,255,.65);
-      box-shadow: 0 5px 16px rgba(0,0,0,.18);
-    }
-    .brand-title h1 { font-size: clamp(15px, 2vw, 19px); }
-    .brand-title p { color: #eadcf5; font-size: 12px; }
-    .nav-tabs { gap: 9px; }
-    .nav-btn {
-      padding: 10px 17px;
-      border: 1px solid rgba(255,255,255,.24);
-      background: rgba(255,255,255,.10);
-      border-radius: 12px;
-      font-size: 13px;
-      transition: transform .2s, background .2s, box-shadow .2s;
-    }
-    .nav-btn:hover { background: rgba(255,255,255,.2); transform: translateY(-1px); }
-    .nav-btn.active { box-shadow: 0 5px 14px rgba(20,8,35,.16); }
-
-    .container { max-width: 1180px; margin: 32px auto; padding-inline: 20px; }
-    .card {
-      padding: clamp(19px, 3vw, 30px);
-      border: 1px solid rgba(225, 214, 237, .9);
-      border-radius: 22px;
-      background: rgba(255,255,255,.94);
-      box-shadow: 0 12px 34px rgba(55, 26, 78, .07), 0 2px 7px rgba(55,26,78,.025);
-      margin-bottom: 24px;
-    }
-
-    /* Employee check-in */
-    .emp-wrapper { max-width: 650px; }
-    .emp-wrapper > .card { overflow: hidden; position: relative; }
-    .emp-wrapper > .card::before {
-      content: "";
-      position: absolute; top: 0; left: 0; right: 0; height: 5px;
-      background: linear-gradient(90deg, #572080, #a66bd0, #e4c18b);
-    }
-    .checkin-hero { padding: 12px 2px 4px; }
-    .emp-dept-pill {
-      padding: 7px 17px;
-      border: 1px solid #e6d4f4;
-      background: linear-gradient(135deg, #f7effd, #eee2f8);
-      font-size: 12px;
-    }
-    .emp-hero-name { margin: 9px 0 21px; font-size: clamp(23px, 5vw, 30px); color: #2c183b; }
-    .clock-box {
-      padding: 20px 16px;
-      border: 1px solid #e8d9f4;
-      border-radius: 18px;
-      background: linear-gradient(135deg, #fbf8ff, #f3eafa);
-      box-shadow: inset 0 1px 0 #fff;
-    }
-    .clock-date { font-size: 14px; }
-    .clock-time { margin-top: 4px; font-size: clamp(30px, 7vw, 39px); letter-spacing: 1px; }
-    .gps-pill { padding: 8px 15px; border: 1px solid #e8e5ec; }
-    .gps-pill.ok { border-color: #b8e8ce; }
-    .gps-pill.err { border-color: #f2c5ca; }
-    .big-btn-grid { gap: 13px; }
-    .btn-action {
-      min-height: 76px; border-radius: 17px; font-size: 17px;
-      box-shadow: 0 8px 18px rgba(25, 20, 32, .12);
-      transition: transform .18s, box-shadow .18s, filter .18s;
-    }
-    .btn-action:hover { transform: translateY(-2px); box-shadow: 0 12px 22px rgba(25,20,32,.16); filter: saturate(1.08); }
-    .btn-checkin { background: linear-gradient(135deg, #20ad72, #087c4d); }
-    .btn-leave { background: linear-gradient(135deg, #ed6871, #c93649); }
-    .leave-drawer { border-radius: 17px; padding: 20px; }
-    .chip-btn { padding: 8px 14px; transition: background .18s, transform .18s; }
-    .chip-btn:hover { transform: translateY(-1px); }
-    .input-field, .emp-select, .dept-filter-bar select {
-      min-height: 45px;
-      padding: 11px 14px;
-      border: 1px solid #ddd4e7;
-      border-radius: 12px;
-      background: #fff;
-      color: var(--text);
-      transition: border-color .2s, box-shadow .2s;
-    }
-    .input-field:focus, .emp-select:focus, .dept-filter-bar select:focus {
-      outline: none;
-      border-color: #9b68c1;
-      box-shadow: 0 0 0 4px rgba(112,38,165,.10);
-    }
-
-    /* Admin login: refreshed as a clean, modern sign-in panel */
-    .admin-auth-box {
-      position: relative;
-      max-width: 470px;
-      margin: clamp(28px, 6vh, 62px) auto;
-      padding: 42px clamp(24px, 5vw, 44px) 36px;
-      overflow: hidden;
-      border: 1px solid #e8dcef;
-      border-radius: 26px;
-      background: linear-gradient(155deg, #fff 0%, #fff 62%, #fbf7ff 100%);
-      box-shadow: 0 24px 65px rgba(65, 25, 91, .13), 0 4px 12px rgba(65,25,91,.04);
-    }
-    .admin-auth-box::before {
-      content: "";
-      position: absolute; top: 0; left: 0; right: 0; height: 7px;
-      background: linear-gradient(90deg, #42106d, #8e4db8 58%, #e7c48d);
-    }
-    .admin-auth-box::after {
-      content: "";
-      position: absolute;
-      width: 190px; height: 190px;
-      right: -100px; top: 42px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(151,99,190,.11), rgba(151,99,190,0));
-      pointer-events: none;
-    }
-    .admin-auth-box h2 {
-      position: relative;
-      margin: 4px 0 9px !important;
-      color: #35104f !important;
-      font-size: clamp(21px, 4vw, 25px);
-      line-height: 1.4;
-      letter-spacing: -.35px;
-    }
-    .admin-auth-box > p {
-      position: relative;
-      margin: 0 0 27px;
-      color: #81758b !important;
-      font-size: 13px !important;
-      line-height: 1.7;
-    }
-    .admin-auth-box .input-field {
-      position: relative;
-      min-height: 52px;
-      margin: 0 0 15px;
-      padding: 14px 16px;
-      border-radius: 13px;
-      background: #fcfaff;
-      font-size: 14px;
-    }
-    .admin-auth-box .input-field::placeholder { color: #aaa0b2; }
-    .admin-auth-box > .btn-purple {
-      min-height: 51px;
-      border-radius: 13px;
-      background: linear-gradient(110deg, #4b176e, #7836a3);
-      box-shadow: 0 9px 19px rgba(91,37,129,.22);
-      font-size: 15px;
-      letter-spacing: .1px;
-      transition: transform .18s, box-shadow .18s, filter .18s;
-    }
-    .admin-auth-box > .btn-purple:hover {
-      background: linear-gradient(110deg, #3d105f, #692891);
-      transform: translateY(-2px);
-      box-shadow: 0 13px 23px rgba(91,37,129,.28);
-    }
-    .auth-sub-actions { margin-top: 13px; }
-    .btn-link-purple {
-      min-height: 46px;
-      border-radius: 12px;
-      border-color: #e4d5ef;
-      background: #faf6fe;
-      color: #63308a;
-      transition: background .18s, border-color .18s;
-    }
-    .btn-link-purple:hover { background: #f1e7fa; border-color: #d3b9e7; }
-
-    /* Admin forms, QR cards and tables */
-    .section-header { border-bottom: 1px solid #eee6f4; padding-bottom: 15px; }
-    .section-header h2 { font-size: clamp(17px, 2.5vw, 20px); color: #42106d; }
-    .btn-purple, .btn-outline, .btn-link-purple, .btn-xs {
-      transition: transform .18s, box-shadow .18s, background .18s, border-color .18s;
-    }
-    .btn-purple {
-      border-radius: 12px;
-      padding: 11px 18px;
-      background: linear-gradient(110deg, #592080, #7836a3);
-      box-shadow: 0 5px 12px rgba(91,37,129,.13);
-    }
-    .btn-purple:hover { background: linear-gradient(110deg, #42106d, #68278f); transform: translateY(-1px); }
-    .btn-outline {
-      border-radius: 11px; border-color: #d9c8e7; padding: 9px 15px;
-    }
-    .btn-outline:hover { background: #f8f2fc; border-color: #b994d1; }
-    .field-label { margin-bottom: 7px; color: #4c4057; font-weight: 600; }
-    .add-emp-form { align-items: start; gap: 12px; }
-    .add-emp-form .btn-purple { min-height: 45px; white-space: nowrap; }
-    .dept-filter-bar { border-radius: 14px; border-color: #eadcf3; background: #faf7fd; }
-    .qr-grid { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 17px; }
-    .qr-card {
-      padding: 18px 15px;
-      border-color: #eadcf3;
-      border-radius: 17px;
-      background: linear-gradient(150deg, #fff, #faf6fe);
-      transition: transform .2s, box-shadow .2s;
-    }
-    .qr-card:hover { transform: translateY(-3px); box-shadow: 0 12px 25px rgba(62,27,85,.09); }
-    .qr-box { padding: 12px; border-radius: 13px; }
-    .qr-card-name { margin-top: 4px; }
-    .btn-xs { border-radius: 8px; padding: 7px 10px; }
-    .btn-xs:hover { transform: translateY(-1px); box-shadow: 0 3px 8px rgba(0,0,0,.08); }
-    .pea-table-wrap { width: 100%; }
-    table.pea-table { font-size: 14px; }
-    table.pea-table th, table.pea-table td { padding: 10px 11px; }
-    table.pea-table th { background: #f1e8f8; }
-    table.pea-table tbody tr:nth-child(even) { background: #fcfaff; }
-    table.pea-table tbody tr:hover { background: #f7f0fc; }
-    .badge-st { padding: 4px 11px; }
-    .doc-summary {
-      padding: 14px 16px;
-      border: 1px solid #eee5f4;
-      border-radius: 13px;
-      background: #faf7fc;
-      gap: 10px 20px;
-    }
-    .sign-sheet-card {
-      border: 1px solid #eadcf3;
-      border-top: 6px solid #7026a5;
-      box-shadow: 0 25px 75px rgba(20,10,30,.28);
-    }
-    .sign-canvas-wrap { border-color: #c49bdd; background: #fdfbff; }
-    .sign-btn-row button { min-height: 42px; }
-
-    @media (max-width: 720px) {
-      .topbar { padding: 14px 15px 17px; }
-      .topbar-inner { align-items: flex-start; }
-      .brand-logo { width: 48px; height: 48px; }
-      .nav-tabs { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
-      .nav-btn { padding: 10px 8px; font-size: 12px; }
-      .container { margin: 20px auto; padding-inline: 13px; }
-      .card { border-radius: 18px; padding: 19px 16px; }
-      .admin-auth-box { margin: 28px auto; padding: 35px 22px 26px; }
-      .add-emp-form { grid-template-columns: 1fr; }
-      .add-emp-form .btn-purple { white-space: normal; }
-      .dept-filter-bar { align-items: stretch; }
-      .dept-filter-bar select { min-width: 0; width: 100%; }
-      .doc-sheet { overflow-x: auto; }
-      table.pea-table { min-width: 850px; }
-      .doc-sign-wrap { gap: 20px; }
-      .doc-sign-box { width: 48%; }
-    }
-    @media (max-width: 420px) {
-      .brand-title h1 { font-size: 13px; }
-      .brand-title p { font-size: 11px; }
-      .big-btn-grid { gap: 9px; }
-      .btn-action { padding: 16px 8px; font-size: 15px; }
-      .sign-btn-row { grid-template-columns: 1fr 1fr; }
-      .sign-btn-row .btn-purple { grid-column: 1 / -1; }
-    }
-    @media print {
-      body { background: #fff !important; }
-      .card { background: #fff !important; }
-      .doc-summary { border: 0; background: #fff; padding: 8px 0; }
-    }
-
-  
-    /* Header: compact admin shortcut */
-    .topbar-inner { align-items: center; }
-    .nav-tabs { margin-left: auto; display: flex; align-items: center; }
-    .admin-icon-btn {
-      width: 46px; height: 46px; padding: 0;
-      display: inline-flex; align-items: center; justify-content: center;
-      border-radius: 50%;
-      border: 1.5px solid rgba(255,255,255,.72);
-      color: #fff;
-      background: linear-gradient(145deg, rgba(255,255,255,.22), rgba(255,255,255,.08));
-      box-shadow: 0 5px 16px rgba(24,8,39,.22), inset 0 1px 0 rgba(255,255,255,.22);
-      cursor: pointer;
-      transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
-    }
-    .admin-icon-btn svg {
-      width: 23px; height: 23px; fill: none; stroke: currentColor;
-      stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
-    }
-    .admin-icon-btn:hover, .admin-icon-btn:focus-visible {
-      transform: translateY(-2px);
-      background: rgba(255,255,255,.28);
-      box-shadow: 0 8px 20px rgba(24,8,39,.28), 0 0 0 4px rgba(255,255,255,.12);
-    }
-    .admin-icon-btn.active {
-      color: #552078; background: #fff;
-      border-color: #fff;
-      box-shadow: 0 0 0 4px rgba(255,255,255,.17), 0 7px 18px rgba(24,8,39,.2);
-    }
-
-    /* Admin login: polished bordered authentication panel */
-    #adminLoginCard.admin-auth-box {
-      position: relative;
-      isolation: isolate;
-      overflow: hidden;
-      width: min(100%, 470px);
-      margin: clamp(34px, 7vh, 76px) auto 0;
-      padding: 42px clamp(24px, 5vw, 46px) 34px;
-      text-align: center;
-      border: 1px solid #d9c5eb;
-      border-radius: 26px;
-      background:
-        radial-gradient(circle at 100% 0%, rgba(174,125,211,.15), transparent 34%),
-        linear-gradient(145deg, #fff 0%, #fcf9ff 100%);
-      box-shadow: 0 22px 58px rgba(69,31,94,.13), 0 4px 12px rgba(69,31,94,.05);
-    }
-    #adminLoginCard::before {
-      content: "";
-      position: absolute; z-index: -1;
-      inset: 7px;
-      border: 1px solid rgba(129,75,164,.14);
-      border-radius: 20px;
-      pointer-events: none;
-    }
-    #adminLoginCard::after {
-      content: "";
-      position: absolute; top: 0; left: 0; right: 0; height: 6px;
-      background: linear-gradient(90deg, #4c176f, #9b61c4 55%, #e8c58e);
-    }
-    #adminLoginCard h2 {
-      position: relative;
-      margin: 4px 0 9px !important;
-      color: #4d176d !important;
-      font-size: clamp(21px, 3vw, 25px);
-      font-weight: 800;
-      letter-spacing: -.35px;
-    }
-    .admin-login-mark {
-      display: flex; align-items: center; justify-content: center;
-      width: 66px; height: 66px; margin: 4px auto 18px;
-      border-radius: 21px;
-      color: #fff;
-      background: linear-gradient(145deg, #4d176d, #9256b8);
-      box-shadow: 0 9px 20px rgba(89,36,121,.24), inset 0 1px 0 rgba(255,255,255,.25);
-    }
-    .admin-login-mark svg {
-      width: 33px; height: 33px; fill: none; stroke: currentColor;
-      stroke-width: 1.55; stroke-linecap: round; stroke-linejoin: round;
-    }
-    #adminLoginCard > p {
-      margin: 0 0 27px;
-      line-height: 1.7;
-      color: #786b83 !important;
-      font-size: 13px !important;
-    }
-    #adminLoginCard .input-field {
-      min-height: 52px;
-      margin: 0 0 15px;
-      padding: 0 17px;
-      border: 1.5px solid #d9c9e6;
-      border-radius: 13px;
-      background: rgba(255,255,255,.9);
-      color: #33233f;
-      box-shadow: inset 0 1px 2px rgba(50,20,70,.035);
-      transition: border-color .2s, box-shadow .2s, background .2s;
-    }
-    #adminLoginCard .input-field::placeholder { color: #a99bb2; }
-    #adminLoginCard .input-field:focus {
-      border-color: #8951ad;
-      background: #fff;
-      outline: none;
-      box-shadow: 0 0 0 4px rgba(137,81,173,.12), 0 4px 12px rgba(76,23,111,.06);
-    }
-    #adminLoginCard > .btn-purple {
-      min-height: 51px;
-      border: 1px solid #5b2180;
-      border-radius: 13px;
-      background: linear-gradient(105deg, #4c176f, #7e3ca5);
-      box-shadow: 0 8px 18px rgba(87,34,121,.22);
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: .1px;
-      transition: transform .2s, box-shadow .2s, filter .2s;
-    }
-    #adminLoginCard > .btn-purple:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.06);
-      box-shadow: 0 12px 23px rgba(87,34,121,.27);
-    }
-    #adminLoginCard .auth-sub-actions { margin-top: 19px; }
-    #adminLoginCard .btn-link-purple {
-      color: #744295;
-      font-size: 13px;
-      text-decoration: none;
-      border-bottom: 1px dashed #b99bcf;
-      padding-bottom: 3px;
-    }
-    #adminLoginCard .btn-link-purple:hover { color: #4c176f; border-color: #4c176f; }
-    @media (max-width: 600px) {
-      .topbar { padding: 13px 15px; }
-      .brand-logo { width: 48px; height: 48px; }
-      .admin-icon-btn { width: 42px; height: 42px; }
-      #adminLoginCard.admin-auth-box { margin-top: 28px; border-radius: 21px; }
-    }
-
   </style>
 </head>
 <body>
@@ -1304,15 +895,10 @@
   </header>
 
   <main class="container">
-    <!-- ==================== 1. หน้าพนักงาน ==================== -->
+    <!-- 1. หน้าพนักงาน -->
     <section id="employeeView" class="view-section active">
       <div class="emp-wrapper">
         <div class="card">
-          <div class="qr-sim-strip">
-            <label for="empSelectDropdown">การสแกน QR Code </label>
-            <select id="empSelectDropdown" class="emp-select" onchange="selectEmployee(this.value)"></select>
-          </div>
-
           <div class="checkin-hero">
             <div class="emp-dept-pill" id="empDeptText">แผนก: -</div>
             <div class="emp-hero-name" id="empNameText">-</div>
@@ -1362,7 +948,7 @@
       </div>
     </section>
 
-    <!-- ==================== หน้ากระดาษเปล่าเซ็นชื่อ ==================== -->
+    <!-- หน้าต่างเซ็นลายเซ็น -->
     <div id="signatureModal" class="sign-modal-backdrop" role="dialog" aria-modal="true">
       <div class="sign-sheet-card">
         <div class="sign-sheet-header">
@@ -1373,7 +959,7 @@
         </div>
 
         <div class="sign-canvas-wrap">
-          <div class="sign-canvas-hint" id="signHintText">ใช้นิ้วลากเซ็นชื่อตรงนี้</div>
+          <div class="sign-canvas-hint" id="signHintText">เซ็นชื่อของท่านที่นี้</div>
           <canvas id="signatureCanvas"></canvas>
         </div>
 
@@ -1387,10 +973,10 @@
       </div>
     </div>
 
-    <!-- ==================== 2. หน้าแอดมิน ==================== -->
+    <!-- 2. หน้าแอดมิน -->
     <section id="adminView" class="view-section">
       <!-- 2.1 หน้าเข้าสู่ระบบแอดมิน -->
-      <div id="adminLoginCard" class="card admin-auth-box centered no-print">
+      <div id="adminLoginCard" class="card admin-auth-box no-print">
         <div class="admin-login-mark" aria-hidden="true">
           <svg viewBox="0 0 24 24">
             <path d="M12 2.8 19 5.6v5.7c0 4.7-2.9 8.2-7 9.9-4.1-1.7-7-5.2-7-9.9V5.6l7-2.8Z"></path>
@@ -1398,10 +984,8 @@
             <path d="M10 10.5V8.8a2 2 0 0 1 4 0v1.7"></path>
           </svg>
         </div>
-        <h2 style="color:var(--pea-purple-dark); margin-top:0;">เข้าสู่ระบบเจ้าหน้าที่ / แอดมิน</h2>
-        <p style="font-size:14px; color:var(--muted);">
-          การไฟฟ้าส่วนภูมิภาค สาขาอำเภอกงไกรลาศ
-        </p>
+        <h2>เข้าสู่ระบบแอดมิน</h2>
+        <p>การไฟฟ้าส่วนภูมิภาค สาขาอำเภอกงไกรลาศ</p>
         <input
           type="password"
           id="adminPassInput"
@@ -1456,9 +1040,9 @@
           <div class="add-emp-form">
             <input type="text" id="newEmpName" class="input-field" placeholder="ชื่อ - สกุล พนักงาน" />
             <select id="newEmpDept" class="input-field">
-              <option value="แผนกบัญชีและการเงิน">แผนกบัญชีและการเงิน</option>
-              <option value="แผนกบริการลูกค้า">แผนกบริการลูกค้า</option>
-              <option value="แผนกปฏิบัติการระบบไฟฟ้า">แผนกปฏิบัติการระบบไฟฟ้า</option>
+              <option value="บัญชีและการเงิน">บัญชีและการเงิน</option>
+              <option value="บริการลูกค้า">บริการลูกค้า</option>
+              <option value="ปฏิบัติการระบบไฟฟ้า">ปฏิบัติการระบบไฟฟ้า</option>
             </select>
             <button type="button" class="btn-purple" onclick="addEmployee()">+ เพิ่มพนักงาน & สร้าง QR</button>
           </div>
@@ -1470,7 +1054,7 @@
           <div class="section-header no-print">
             <h2>ตารางสรุปการลงเวลาประจำวัน (สำหรับสั่งพิมพ์)</h2>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="btn-outline" onclick="resetTodayLogs()">ล้างบันทึกวันนี้</button>
+              <button type="button" class="btn-outline" onclick="resetTodayLogs()">ล้างบันทึกวันที่เลือก</button>
               <button type="button" class="btn-purple" onclick="window.print()">พิมพ์ตารางสรุป (A4)</button>
             </div>
           </div>
@@ -1478,37 +1062,37 @@
           <div class="dept-filter-bar no-print">
             <label for="printDeptFilter">เลือกแผนกที่ต้องการดู / สั่งพิมพ์:</label>
             <select id="printDeptFilter" onchange="renderAdminTable()">
-              <option value="ALL">แสดงรวมทุกแผนก</option>
-              <option value="แผนกบัญชีและการเงิน">1. แผนกบัญชีและการเงิน</option>
-              <option value="แผนกบริการลูกค้า">2. แผนกบริการลูกค้า</option>
-              <option value="แผนกปฏิบัติการระบบไฟฟ้า">3. แผนกปฏิบัติการระบบไฟฟ้า</option>
+              <option value="ALL">รวมทุกแผนก</option>
+              <option value="บัญชีและการเงิน">1. บัญชีและการเงิน</option>
+              <option value="บริการลูกค้า">2. บริการลูกค้า</option>
+              <option value="ปฏิบัติการระบบไฟฟ้า">3. ปฏิบัติการระบบไฟฟ้า</option>
             </select>
+            <label for="reportDateFilter">ค้นหาเอกสารวันที่:</label>
+            <input id="reportDateFilter" type="date" class="input-field report-date-input"
+              style="width:auto; min-width:180px; margin:0;" onchange="changeReportDate(this.value)" />
           </div>
 
           <div class="doc-sheet">
             <div class="doc-head">
-              <img
-                src="ตราสัญลักษณ์ PEA.png"
-                alt="PEA"
-                onerror="this.style.display='none'"
-              />
+              <img src="โลโก้.png" alt="โลโก้ PEA" onerror="this.style.display='none'" />
               <div>
-                <h3>บัญชีลงเวลาปฏิบัติงานและการลางานประจำวัน</h3>
+                <h3>ใบลงเวลาปฏิบัติงานและการลางานประจำวัน</h3>
                 <p>การไฟฟ้าส่วนภูมิภาค สาขาอำเภอกงไกรลาศ จังหวัดสุโขทัย</p>
                 <p id="docDeptHeading" style="font-weight:700; color:#4a0e78;">แผนก: รวมทุกแผนก</p>
                 <p id="docDateHeading" style="font-size:14px;">วันที่: -</p>
               </div>
             </div>
 
-            <table class="pea-table">
+            <table class="pea-table" id="peaReportTable">
               <thead>
                 <tr>
-                  <th style="width:55px;">ลำดับ</th>
-                  <th>ชื่อ - สกุล</th>
-                  <th>แผนก</th>
-                  <th style="width:105px;">เวลาเข้างาน</th>
-                  <th style="width:110px;">สถานะ</th>
-                  <th style="width:120px;">ลายเซ็น</th>
+                  <th class="col-no">ลำดับ</th>
+                  <th class="col-name">ชื่อ - สกุล</th>
+                  <th class="col-dept">แผนก</th>
+                  <th class="col-time">เวลาเข้างาน</th>
+                  <th class="col-sig">ลายเซ็นเข้างาน</th>
+                  <th class="col-time">เวลาออกงาน</th>
+                  <th class="col-sig">ลายเซ็นออกงาน</th>
                   <th>เหตุผลการลา / หมายเหตุ</th>
                   <th class="no-print" style="width:185px;">แอดมินจัดการแทน</th>
                 </tr>
@@ -1520,14 +1104,13 @@
 
             <div class="doc-sign-wrap">
               <div class="doc-sign-box left-edge">
-                <div class="doc-sign-title">เรียน ผจก.กฟส.กกล.
-                <br>เพื่อโปรดทราบ</br></div>
-                <div>(................................)</div>
+                <div class="doc-sign-title">เรียน ผจก.กฟส.กกล.<br>เพื่อโปรดทราบ</div>
+                <div>(...................................)</div>
               </div>
 
               <div class="doc-sign-box">
                 <div class="doc-sign-title">ทราบ</div>
-                <div>(................................)</div>
+                <div>(...................................)</div>
               </div>
             </div>
           </div>
@@ -1537,6 +1120,8 @@
   </main>
 
   <script>
+    const APPS_SCRIPT_URL = "วางลิงก์_Web_app_URL_ของ_Apps_Script_ตรงนี้";
+
     const PEA_KONGKRAILAT = {
       lat: 16.9535,
       lng: 99.9752,
@@ -1550,13 +1135,15 @@
     const KEY_LOG = "pea_kkl_attendance_v4";
 
     const DEFAULT_EMPLOYEES = [
-      { key: "u1", name: "นายจตุรภัทร ขวัญวงษ์", dept: "แผนกปฏิบัติการระบบไฟฟ้า" },
-      { key: "u2", name: "นายประเสริฐ ทอดเสียง", dept: "แผนกบัญชีและการเงิน" },
-      { key: "u3", name: "นายวัฒนพงษ์ บางวัน", dept: "แผนกบริการลูกค้า" },
+      { key: "u1", name: "นายจตุรภัทร ขวัญวงษ์", dept: "ปฏิบัติการระบบไฟฟ้า" },
+      { key: "u2", name: "นายประเสริฐ ทอดเสียง", dept: "บัญชีและการเงิน" },
+      { key: "u3", name: "นายวัฒนพงษ์ บางวัน", dept: "บริการลูกค้า" },
     ];
 
     let employees = loadEmployees();
-    let attendanceLogs = loadAttendanceLogs();
+    const attendanceArchive = loadAttendanceArchive();
+    let selectedReportDate = getTodayKey();
+    let attendanceLogs = attendanceArchive[selectedReportDate] || {};
     let activeEmpKey = getInitialEmpKey();
     let geoState = { ok: false, distance: null, text: "กำลังตรวจสอบพิกัด..." };
     let isAdminLoggedIn = false;
@@ -1564,6 +1151,58 @@
     let isDrawing = false;
     let hasSigned = false;
     let lastPos = { x: 0, y: 0 };
+
+    function hasCloudUrl() {
+      return typeof APPS_SCRIPT_URL === "string" && APPS_SCRIPT_URL.startsWith("https://script.google.com/macros/s/");
+    }
+
+    async function postToCloud(payload) {
+      if (!hasCloudUrl()) return;
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+      } catch (err) {
+        console.warn("ส่งข้อมูลไป Google Sheets ไม่สำเร็จชั่วคราว:", err);
+      }
+    }
+
+    async function syncFromCloud(dateKey) {
+      if (!hasCloudUrl()) return false;
+      try {
+        const url = `${APPS_SCRIPT_URL}?dateKey=${encodeURIComponent(dateKey || selectedReportDate)}`;
+        const res = await fetch(url);
+        if (!res.ok) return false;
+        const data = await res.json();
+        if (!data || !data.ok) return false;
+
+        if (Array.isArray(data.employees) && data.employees.length > 0) {
+          employees = data.employees;
+          localStorage.setItem(KEY_EMP, JSON.stringify(employees));
+          if (!employees.some((e) => e.key === activeEmpKey)) {
+            activeEmpKey = employees[0].key;
+          }
+          selectEmployee(activeEmpKey);
+        }
+
+        const targetDate = dateKey || selectedReportDate;
+        attendanceArchive[targetDate] = data.logs || {};
+        if (targetDate === selectedReportDate) {
+          attendanceLogs = attendanceArchive[targetDate];
+        }
+        localStorage.setItem(KEY_LOG, JSON.stringify({
+          archive: attendanceArchive,
+          updatedAt: new Date().toISOString()
+        }));
+        return true;
+      } catch (err) {
+        console.warn("ดึงข้อมูลจาก Google Sheets ไม่สำเร็จ:", err);
+        return false;
+      }
+    }
 
     function getAdminPassword() {
       return localStorage.getItem(KEY_ADMIN_PASS) || DEFAULT_ADMIN_PASS;
@@ -1600,27 +1239,66 @@
 
     function saveEmployees() {
       localStorage.setItem(KEY_EMP, JSON.stringify(employees));
+      postToCloud({ action: "syncEmployees", employees });
     }
 
-    function loadAttendanceLogs() {
+    function loadAttendanceArchive() {
       try {
         const raw = localStorage.getItem(KEY_LOG);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed.date === getTodayKey() && parsed.logs) return parsed.logs;
+        if (!raw) return {};
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.archive && typeof parsed.archive === "object") {
+          return parsed.archive;
         }
-      } catch (e) {}
+        if (parsed && parsed.date && parsed.logs) {
+          return { [parsed.date]: parsed.logs };
+        }
+      } catch (e) {
+        console.warn("ไม่สามารถอ่านเวลาได้", e);
+      }
       return {};
     }
 
-    function saveAttendanceLogs() {
-      localStorage.setItem(
-        KEY_LOG,
-        JSON.stringify({
-          date: getTodayKey(),
-          logs: attendanceLogs
-        })
-      );
+    function saveAttendanceLogs(changedEmpKey = null) {
+      attendanceArchive[selectedReportDate] = attendanceLogs;
+      localStorage.setItem(KEY_LOG, JSON.stringify({
+        archive: attendanceArchive,
+        updatedAt: new Date().toISOString()
+      }));
+
+      if (changedEmpKey && attendanceLogs[changedEmpKey]) {
+        const emp = employees.find((e) => e.key === changedEmpKey) || {};
+        const log = attendanceLogs[changedEmpKey];
+        postToCloud({
+          action: "saveLog",
+          dateKey: selectedReportDate,
+          empKey: changedEmpKey,
+          name: emp.name || "",
+          dept: emp.dept || "",
+          time: log.time || "-",
+          status: log.status || "",
+          note: log.note || "-",
+          signature: log.signature || ""
+        });
+      }
+    }
+
+    function formatThaiDateKey(dateKey) {
+      const parts = String(dateKey || "").split("-").map(Number);
+      if (parts.length !== 3 || !parts[0] || !parts[1] || !parts[2]) return dateKey || "-";
+      const d = new Date(parts[0], parts[1] - 1, parts[2]);
+      return d.toLocaleDateString("th-TH", {
+        weekday: "long", year: "numeric", month: "long", day: "numeric"
+      });
+    }
+
+    async function changeReportDate(dateKey) {
+      if (!dateKey) return;
+      selectedReportDate = dateKey;
+      attendanceLogs = attendanceArchive[selectedReportDate] || {};
+      renderAdminTable();
+      await syncFromCloud(selectedReportDate);
+      renderAdminTable();
     }
 
     function getInitialEmpKey() {
@@ -1632,13 +1310,19 @@
       return employees[0] ? employees[0].key : "";
     }
 
-    function switchView(view) {
+    async function switchView(view) {
       document.getElementById("employeeView").classList.toggle("active", view === "employee");
       document.getElementById("adminView").classList.toggle("active", view === "admin");
       document.getElementById("tabAdminBtn").classList.toggle("active", view === "admin");
 
+      if (view === "employee") {
+        selectedReportDate = getTodayKey();
+        attendanceLogs = attendanceArchive[selectedReportDate] || {};
+        await syncFromCloud(selectedReportDate);
+        attendanceLogs = attendanceArchive[selectedReportDate] || {};
+      }
       if (view === "admin" && isAdminLoggedIn) {
-        renderAdminAll();
+        await renderAdminAll();
       }
     }
 
@@ -1688,7 +1372,7 @@
             geoState = {
               ok: false,
               distance: dist,
-              text: `อยู่นอกพื้นที่ทำงาน (ห่าง ${dist} ม. / จาก ${PEA_KONGKRAILAT.radiusMeters}การไฟฟ้ากงไกรลาศ)`
+              text: `อยู่นอกพื้นที่ทำงาน (ห่าง ${dist} ม. / จาก ${PEA_KONGKRAILAT.radiusMeters} ม.)`
             };
             pill.className = "gps-pill err";
           }
@@ -1705,18 +1389,6 @@
         },
         { enableHighAccuracy: true, timeout: 8000 }
       );
-    }
-
-    function renderEmployeeDropdown() {
-      const sel = document.getElementById("empSelectDropdown");
-      sel.innerHTML = "";
-      employees.forEach((emp) => {
-        const opt = document.createElement("option");
-        opt.value = emp.key;
-        opt.textContent = `${emp.name} (${emp.dept})`;
-        if (emp.key === activeEmpKey) opt.selected = true;
-        sel.appendChild(opt);
-      });
     }
 
     function selectEmployee(empKey) {
@@ -1767,6 +1439,17 @@
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       hasSigned = false;
       document.getElementById("signHintText").style.display = "flex";
+    }
+
+    function getWhiteBackgroundSignatureDataUrl(sourceCanvas) {
+      const tempCanvas = document.createElement("canvas");
+      tempCanvas.width = sourceCanvas.width;
+      tempCanvas.height = sourceCanvas.height;
+      const tctx = tempCanvas.getContext("2d");
+      tctx.fillStyle = "#ffffff";
+      tctx.fillRect(0, 0, tempCanvas.width, tempCanvas.height);
+      tctx.drawImage(sourceCanvas, 0, 0);
+      return tempCanvas.toDataURL("image/png");
     }
 
     function openSignaturePad() {
@@ -1845,12 +1528,12 @@
 
     function confirmSignatureCheckin() {
       if (!hasSigned) {
-        alert("กรุณาใช้นิ้วหรือเมาส์เซ็นชื่อลงบนกระดานก่อนกดบันทึก");
+        alert("กรุณาเซ็นชื่อของท่านก่อนกดบันทึก");
         return;
       }
 
       const canvas = document.getElementById("signatureCanvas");
-      const signatureDataUrl = canvas.toDataURL("image/png");
+      const signatureDataUrl = getWhiteBackgroundSignatureDataUrl(canvas);
 
       const now = new Date();
       const timeStr = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")} น.`;
@@ -1861,9 +1544,9 @@
         time: timeStr,
         status,
         signature: signatureDataUrl,
-        note: `สแกนยืนยันพิกัด + เซ็นชื่อ ( ${geoState.distance} )`
+        note: `สแกนยืนยันพิกัด + เซ็นชื่อ (${geoState.distance} ม.)`
       };
-      saveAttendanceLogs();
+      saveAttendanceLogs(activeEmpKey);
       closeSignaturePad();
       showEmpAlert("ok", `บันทึกเข้าทำงานและลายเซ็นสำเร็จ เวลา ${timeStr} (${status})`);
     }
@@ -1901,12 +1584,12 @@
         signature: "",
         note: reason
       };
-      saveAttendanceLogs();
+      saveAttendanceLogs(activeEmpKey);
       openLeaveDrawer(false);
       showEmpAlert("ok", `บันทึกการลาเรียบร้อย (${reason})`);
     }
 
-    function loginAdmin() {
+    async function loginAdmin() {
       const pass = document.getElementById("adminPassInput").value;
       if (pass === getAdminPassword()) {
         isAdminLoggedIn = true;
@@ -1914,7 +1597,7 @@
         document.getElementById("adminLoginCard").style.display = "none";
         document.getElementById("adminChangePassCard").style.display = "none";
         document.getElementById("adminDashboard").style.display = "block";
-        renderAdminAll();
+        await renderAdminAll();
       } else {
         alert("รหัสผ่านแอดมินไม่ถูกต้อง");
       }
@@ -1975,7 +1658,7 @@
       msgEl.textContent = "เปลี่ยนรหัสผ่านแอดมินเรียบร้อยแล้ว";
     }
 
-    function addEmployee() {
+    async function addEmployee() {
       const name = document.getElementById("newEmpName").value.trim();
       const dept = document.getElementById("newEmpDept").value;
 
@@ -1989,12 +1672,10 @@
       saveEmployees();
 
       document.getElementById("newEmpName").value = "";
-
-      renderEmployeeDropdown();
-      renderAdminAll();
+      await renderAdminAll();
     }
 
-    function deleteEmployee(empKey) {
+    async function deleteEmployee(empKey) {
       if (employees.length <= 1) {
         alert("ต้องมีรายชื่อพนักงานอย่างน้อย 1 คนในระบบ");
         return;
@@ -2006,13 +1687,13 @@
       delete attendanceLogs[empKey];
       saveEmployees();
       saveAttendanceLogs();
+      postToCloud({ action: "clearEmployee", dateKey: selectedReportDate, empKey });
 
       if (activeEmpKey === empKey) {
         activeEmpKey = employees[0].key;
         selectEmployee(activeEmpKey);
       }
-      renderEmployeeDropdown();
-      renderAdminAll();
+      await renderAdminAll();
     }
 
     function buildEmployeeQrUrl(empKey) {
@@ -2035,7 +1716,6 @@
           <div class="qr-card-dept">${emp.dept}</div>
           <div class="qr-card-actions">
             <button type="button" class="btn-xs" onclick="downloadQr('${qrDivId}', '${emp.name}_${emp.dept}')">ดาวน์โหลด QR</button>
-            <button type="button" class="btn-xs" onclick="testScanQr('${emp.key}')">ทดลองเปิดหน้า</button>
             <button type="button" class="btn-xs del" onclick="deleteEmployee('${emp.key}')">ลบ</button>
           </div>
         `;
@@ -2066,12 +1746,6 @@
       a.click();
     }
 
-    function testScanQr(empKey) {
-      selectEmployee(empKey);
-      document.getElementById("empSelectDropdown").value = empKey;
-      switchView("employee");
-    }
-
     function adminCheckinFor(empKey) {
       const now = new Date();
       const timeStr = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")} น.`;
@@ -2084,13 +1758,13 @@
         signature: "",
         note: "เจ้าหน้าที่แอดมินบันทึกเข้างานแทน"
       };
-      saveAttendanceLogs();
+      saveAttendanceLogs(empKey);
       renderAdminTable();
     }
 
     function adminLeaveFor(empKey) {
       const emp = employees.find((e) => e.key === empKey);
-      const reason = prompt(`ระบุเหตุผลการลาแทน "${emp.name}" (เช่น ลาป่วย / ลากิจ):`, "ลาป่วย");
+      const reason = prompt(`ระบุเหตุผลการลาแทน "${emp.name}" (เช่น ลาป่วย / ลากิจส่วนตัว / ไปราชการ):`, "ลาป่วย");
       if (reason === null) return;
       const clean = reason.trim() || "ลางาน (เจ้าหน้าที่บันทึกแทน)";
 
@@ -2100,45 +1774,56 @@
         signature: "",
         note: `${clean} (แอดมินบันทึกแทน)`
       };
-      saveAttendanceLogs();
+      saveAttendanceLogs(empKey);
       renderAdminTable();
     }
 
     function adminClearRow(empKey) {
       delete attendanceLogs[empKey];
       saveAttendanceLogs();
+      postToCloud({ action: "clearEmployee", dateKey: selectedReportDate, empKey });
       renderAdminTable();
     }
 
     function resetTodayLogs() {
-      if (!confirm("ต้องการล้างข้อมูลการลงเวลาของวันนี้ทั้งหมดใช่หรือไม่?")) return;
+      if (!confirm(`ต้องการล้างข้อมูลการลงเวลาวันที่ ${formatThaiDateKey(selectedReportDate)} ทั้งหมดใช่หรือไม่?`)) return;
       attendanceLogs = {};
       saveAttendanceLogs();
+      postToCloud({ action: "clearDate", dateKey: selectedReportDate });
       renderAdminTable();
     }
 
     function renderAdminTable() {
       const selectedDept = document.getElementById("printDeptFilter").value;
-      const filteredList =
-        selectedDept === "ALL"
-          ? employees
-          : employees.filter((emp) => emp.dept === selectedDept);
+      const isAllDept = selectedDept === "ALL";
+      const filteredList = isAllDept
+        ? employees
+        : employees.filter((emp) => emp.dept === selectedDept);
+
+      const reportTable = document.getElementById("peaReportTable");
+      if (reportTable) {
+        reportTable.classList.toggle("hide-dept", !isAllDept);
+      }
 
       document.getElementById("docDeptHeading").textContent =
-        selectedDept === "ALL" ? "แผนก: รวมทุกแผนก" : `แผนก: ${selectedDept}`;
+        isAllDept ? "แผนก: รวมทุกแผนก" : `แผนก: ${selectedDept}`;
 
+      const dateInput = document.getElementById("reportDateFilter");
+      if (dateInput && dateInput.value !== selectedReportDate) dateInput.value = selectedReportDate;
       document.getElementById("docDateHeading").textContent =
-        `ประจำวันที่ ${getThaiDateFull()} (เกณฑ์เข้างานตรงเวลา: ไม่เกิน 08:30 น.)`;
+        `ประจำวันที่ ${formatThaiDateKey(selectedReportDate)}`;
 
       const tbody = document.getElementById("adminTableBody");
       tbody.innerHTML = "";
 
-      let cOk = 0, cLate = 0, cLeave = 0, cWait = 0;
+      let sickLeaveCount = 0;
+      let personalLeaveCount = 0;
+      let officialLeaveCount = 0;
 
       if (filteredList.length === 0) {
         const emptyTr = document.createElement("tr");
         emptyTr.innerHTML = `
-          <td colspan="8" class="text-center" style="padding:18px; color:#6b7280;">
+          <td colspan="9" class="text-center" style="padding:18px; color:#6b7280;">
             ยังไม่มีรายชื่อพนักงานใน${selectedDept}
           </td>
         `;
@@ -2146,41 +1831,28 @@
       } else {
         filteredList.forEach((emp, i) => {
           const log = attendanceLogs[emp.key];
-          let timeStr = "-";
-          let statusStr = "ยังไม่ลงเวลา";
-          let badgeCls = "st-wait";
-          let sigHtml = "-";
-          let noteStr = "-";
+          const timeIn = log && log.time && log.time !== "-" ? log.time : "-";
+          const timeOut = "16:30 น.";
+          const signature = log && log.signature
+            ? `<img class="sig-thumb" src="${log.signature}" alt="ลายเซ็น ${emp.name}" />`
+            : "-";
+          const noteStr = log ? (log.note || (log.status === "ลา" ? "ลางาน" : "-")) : "-";
 
-          if (!log) {
-            cWait++;
-          } else {
-            timeStr = log.time;
-            statusStr = log.status;
-            noteStr = log.note;
-            if (log.signature) {
-              sigHtml = `<img class="sig-thumb" src="${log.signature}" alt="ลายเซ็น ${emp.name}" />`;
-            }
-            if (log.status === "มาปกติ") {
-              cOk++;
-              badgeCls = "st-ok";
-            } else if (log.status === "สาย") {
-              cLate++;
-              badgeCls = "st-late";
-            } else if (log.status === "ลา") {
-              cLeave++;
-              badgeCls = "st-leave";
-            }
+          if (log && log.status === "ลา") {
+            if (noteStr.includes("ลาป่วย")) sickLeaveCount++;
+            else if (noteStr.includes("ลากิจ")) personalLeaveCount++;
+            else if (noteStr.includes("ไปราชการ") || noteStr.includes("นอกพื้นที่")) officialLeaveCount++;
           }
 
           const tr = document.createElement("tr");
           tr.innerHTML = `
-            <td class="text-center">${i + 1}</td>
-            <td>${emp.name}</td>
-            <td>${emp.dept}</td>
-            <td class="text-center">${timeStr}</td>
-            <td class="text-center"><span class="badge-st ${badgeCls}">${statusStr}</span></td>
-            <td class="text-center">${sigHtml}</td>
+            <td class="col-no">${i + 1}</td>
+            <td class="col-name">${emp.name}</td>
+            <td class="col-dept">${emp.dept}</td>
+            <td class="col-time">${timeIn}</td>
+            <td class="col-sig">${signature}</td>
+            <td class="col-time">${timeOut}</td>
+            <td class="col-sig">${signature}</td>
             <td>${noteStr}</td>
             <td class="no-print">
               <div class="admin-row-btns">
@@ -2196,23 +1868,31 @@
 
       document.getElementById("docSummaryLine").innerHTML = `
         <span><strong>พนักงานทั้งหมด:</strong> ${filteredList.length} คน</span>
-        <span><strong>มาปกติ:</strong> ${cOk} คน</span>
-        <span><strong>มาสาย:</strong> ${cLate} คน</span>
-        <span><strong>ลางาน:</strong> ${cLeave} คน</span>
-        <span><strong>ยังไม่ลงเวลา:</strong> ${cWait} คน</span>
+        <span><strong>ลาป่วย:</strong> ${sickLeaveCount} คน</span>
+        <span><strong>ลากิจส่วนตัว:</strong> ${personalLeaveCount} คน</span>
+        <span><strong>ไปราชการ/นอกพื้นที่:</strong> ${officialLeaveCount} คน</span>
       `;
     }
 
-    function renderAdminAll() {
+    async function renderAdminAll() {
+      await syncFromCloud(selectedReportDate);
+      attendanceLogs = attendanceArchive[selectedReportDate] || {};
       renderQrCards();
+      const dateInput = document.getElementById("reportDateFilter");
+      if (dateInput) dateInput.value = selectedReportDate;
       renderAdminTable();
     }
 
     initSignatureEvents();
-    renderEmployeeDropdown();
     selectEmployee(activeEmpKey);
     tickClock();
     setInterval(tickClock, 1000);
+    syncFromCloud(selectedReportDate).then(() => {
+      attendanceLogs = attendanceArchive[selectedReportDate] || {};
+      if (isAdminLoggedIn) {
+        renderAdminTable();
+      }
+    });
   </script>
 </body>
 </html>
