@@ -1921,6 +1921,17 @@
     selectEmployee(activeEmpKey);
     tickClock();
     setInterval(tickClock, 1000);
+    setInterval(async () => {
+      if (!isAdminLoggedIn) return;
+      const leaveModalOpen = document.getElementById("adminLeaveModal")?.classList.contains("show");
+      if (leaveModalOpen) return;
+
+      const ok = await syncFromCloud(selectedReportDate);
+      if (ok) {
+        attendanceLogs = attendanceArchive[selectedReportDate] || {};
+        renderAdminTable();
+      }
+    }, 10000);
     syncFromCloud(selectedReportDate).then(() => {
       attendanceLogs = attendanceArchive[selectedReportDate] || {};
       if (isAdminLoggedIn) {
