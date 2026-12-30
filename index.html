@@ -694,10 +694,12 @@
       text-align: center;
     }
 
+    /* โลโก้หัวเอกสาร (ปรับขนาดให้พอดีไม่ใหญ่เกินไป) */
     .doc-head img {
-      width: 96px;
-      height: 96px;
+      width: auto;
+      height: 75px;
       object-fit: contain;
+      margin-bottom: 2px;
     }
 
     .doc-head h3 { margin: 0; font-size: 20px; font-weight: 700; }
@@ -840,8 +842,8 @@
       }
 
       .doc-head img {
-        width: 96px !important;
-        height: 96px !important;
+        width: auto !important;
+        height: 72px !important;
       }
 
       table.pea-table {
@@ -890,7 +892,7 @@
       <div class="brand">
         <div class="brand-logo">
           <img
-            src="ตราสัญลักษณ์ PEA.png"
+            src="ตราสัญลักษณ์%20PEA.png"
             alt="โลโก้การไฟฟ้าส่วนภูมิภาค"
             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
           />
