@@ -209,27 +209,11 @@
       border-radius: 18px;
       background: linear-gradient(135deg, #fbf8ff, #f3eafa);
       box-shadow: inset 0 1px 0 #fff;
-      margin-bottom: 14px;
+      margin-bottom: 20px;
     }
 
     .clock-date { font-size: 14px; color: var(--muted); }
     .clock-time { margin-top: 4px; font-size: clamp(30px, 7vw, 39px); font-weight: 700; color: var(--pea-purple); letter-spacing: 1px; }
-
-    .gps-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 13px;
-      padding: 8px 15px;
-      border-radius: 999px;
-      background: #f3f4f6;
-      border: 1px solid #e8e5ec;
-      color: #374151;
-      margin-bottom: 20px;
-    }
-
-    .gps-pill.ok { background: #dcfce7; color: #166534; border-color: #b8e8ce; }
-    .gps-pill.err { background: #fee2e2; color: #991b1b; border-color: #f2c5ca; }
 
     .big-btn-grid {
       display: grid;
@@ -665,7 +649,6 @@
       text-align: center;
     }
 
-    /* ขยายโลโก้หัวเอกสารให้ใหญ่ชัดเจน */
     .doc-head img {
       width: 96px;
       height: 96px;
@@ -704,7 +687,6 @@
     table.pea-table .col-time { width: 78px; text-align: center; white-space: nowrap; }
     table.pea-table .col-sig { width: 105px; text-align: center; }
 
-    /* ซ่อนคอลัมน์แผนกเมื่อเลือกแสดงเฉพาะแผนก */
     table.pea-table.hide-dept .col-dept { display: none; }
 
     .text-center { text-align: center; }
@@ -732,7 +714,6 @@
       font-size: 15px;
     }
 
-    /* ช่องเซ็นชื่อ 2 ฝั่ง ซ้าย - ขวา ปรับให้จุดไข่ปลาอยู่ระดับเดียวกันเท่ากัน */
     .doc-sign-wrap {
       margin-top: 80px;
       display: flex;
@@ -772,7 +753,6 @@
       .doc-sign-box { width: 48%; }
     }
 
-    /* ================= ตั้งค่าการปริ้น A4 เต็มแผ่น ไม่มีเส้นกรอบ/เงา ================= */
     @page {
       size: A4 portrait;
       margin: 12mm 10mm;
@@ -852,7 +832,6 @@
         padding: 10px 0 !important;
       }
 
-      /* เลื่อนโซนลงนามลงมาค่อนไปทางด้านล่างของกระดาษ A4 แบบพอดีๆ */
       .doc-sign-wrap {
         margin-top: 320px !important;
         page-break-inside: avoid;
@@ -907,8 +886,6 @@
               <div class="clock-date" id="liveDateText">-</div>
               <div class="clock-time" id="liveClockText">--:--:-- น.</div>
             </div>
-
-            <div class="gps-pill" id="gpsPill">กำลังตรวจสอบพิกัด กฟภ.สาขาอำเภอกงไกรลาศ...</div>
 
             <div class="big-btn-grid">
               <button type="button" class="btn-action btn-checkin" onclick="openSignaturePad()">
@@ -1122,12 +1099,6 @@
   <script>
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwdsR6h5-MNKSTXE8MPtEsKMbxkPUQ43swNN26f0tloNyYQ7s06NH9L5s76F6-dUg1B/exec";
 
-    const PEA_KONGKRAILAT = {
-      lat: 16.9535,
-      lng: 99.9752,
-      radiusMeters: 250
-    };
-
     const LATE_LIMIT_MINUTES = 8 * 60 + 30;
     const DEFAULT_ADMIN_PASS = "123456789";
     const KEY_ADMIN_PASS = "pea_kkl_admin_pass_v3";
@@ -1138,7 +1109,7 @@
       { key: "u1", name: "นายประเสริฐ ทอดเสียง", dept: "บัญชีและการเงิน" },
       { key: "u2", name: "นายจตุรภัทร ขวัญวงษ์", dept: "ปฏิบัติการระบบไฟฟ้า" },
       { key: "u3", name: "นายวัฒนพงษ์ บางวัน", dept: "บริการลูกค้า" },
-      { key: "u4", name: "นายณรงฤทธิ์ มันเทศ", dept: "บริการลูกค้า" },     
+      { key: "u4", name: "นายณรงฤทธิ์ มันเทศ", dept: "บริการลูกค้า" },
       { key: "u5", name: "นายพิเชษฐ เอื้อไทย", dept: "บริการลูกค้า" },
       { key: "u6", name: "นายสาธิต อินทร์เกตุ", dept: "บริการลูกค้า" },
       { key: "u7", name: "นายธนพล อิ่มเอิ่บ", dept: "บริการลูกค้า" },
@@ -1160,7 +1131,6 @@
     let selectedReportDate = getTodayKey();
     let attendanceLogs = attendanceArchive[selectedReportDate] || {};
     let activeEmpKey = getInitialEmpKey();
-    let geoState = { ok: false, distance: null, text: "กำลังตรวจสอบพิกัด..." };
     let isAdminLoggedIn = false;
 
     let isDrawing = false;
@@ -1350,64 +1320,6 @@
         now.toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit", second: "2-digit" }) + " น.";
     }
 
-    function getDistanceMeters(lat1, lon1, lat2, lon2) {
-      const rad = (deg) => (deg * Math.PI) / 180;
-      const R = 6371000;
-      const dLat = rad(lat2 - lat1);
-      const dLon = rad(lon2 - lon1);
-      const a =
-        Math.sin(dLat / 2) ** 2 +
-        Math.cos(rad(lat1)) * Math.cos(rad(lat2)) * Math.sin(dLon / 2) ** 2;
-      return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
-    }
-
-    function verifyGPS() {
-      const pill = document.getElementById("gpsPill");
-      if (!navigator.geolocation) {
-        geoState = { ok: false, distance: null, text: "อุปกรณ์ไม่รองรับ GPS" };
-        pill.className = "gps-pill err";
-        pill.textContent = geoState.text;
-        return;
-      }
-
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          const dist = getDistanceMeters(
-            pos.coords.latitude,
-            pos.coords.longitude,
-            PEA_KONGKRAILAT.lat,
-            PEA_KONGKRAILAT.lng
-          );
-          if (dist <= PEA_KONGKRAILAT.radiusMeters) {
-            geoState = {
-              ok: true,
-              distance: dist,
-              text: `อยู่ในพื้นที่ กฟภ.กงไกรลาศ (ห่างจุดศูนย์กลาง ${dist} ม.)`
-            };
-            pill.className = "gps-pill ok";
-          } else {
-            geoState = {
-              ok: false,
-              distance: dist,
-              text: `อยู่นอกพื้นที่ทำงาน (ห่าง ${dist} ม. / จาก ${PEA_KONGKRAILAT.radiusMeters} ม.)`
-            };
-            pill.className = "gps-pill err";
-          }
-          pill.textContent = geoState.text;
-        },
-        () => {
-          geoState = {
-            ok: false,
-            distance: null,
-            text: "กรุณาเปิด GPS และอนุญาตการเข้าถึงตำแหน่ง"
-          };
-          pill.className = "gps-pill err";
-          pill.textContent = geoState.text;
-        },
-        { enableHighAccuracy: true, timeout: 8000 }
-      );
-    }
-
     function selectEmployee(empKey) {
       activeEmpKey = empKey;
       const emp = employees.find((e) => e.key === empKey) || employees[0];
@@ -1418,7 +1330,6 @@
       document.getElementById("leaveTargetName").textContent = emp.name;
       openLeaveDrawer(false);
       clearEmpAlert();
-      verifyGPS();
     }
 
     function showEmpAlert(type, msg) {
@@ -1473,10 +1384,6 @@
       if (!activeEmpKey) return;
       if (attendanceLogs[activeEmpKey]) {
         showEmpAlert("err", "ท่านบันทึกข้อมูลวันนี้แล้ว");
-        return;
-      }
-      if (!geoState.ok) {
-        showEmpAlert("err", `ไม่สามารถเข้างานได้: ${geoState.text}`);
         return;
       }
 
@@ -1561,7 +1468,7 @@
         time: timeStr,
         status,
         signature: signatureDataUrl,
-        note: `สแกนยืนยันพิกัด + เซ็นชื่อ (${geoState.distance} ม.)`
+        note: "สแกน QR + เซ็นชื่อเข้างาน"
       };
       saveAttendanceLogs(activeEmpKey);
       closeSignaturePad();
@@ -1854,8 +1761,9 @@
       } else {
         filteredList.forEach((emp, i) => {
           const log = attendanceLogs[emp.key];
-          const timeIn = log && log.time && log.time !== "-" ? log.time : "-";
-          const timeOut = "16:30 น.";
+          const isCheckedIn = log && log.time && log.time !== "-" && log.status !== "ลา";
+          const timeIn = isCheckedIn ? log.time : "-";
+          const timeOut = isCheckedIn ? "16:30 น." : "-";
           const signature = log && log.signature
             ? `<img class="sig-thumb" src="${log.signature}" alt="ลายเซ็น ${emp.name}" />`
             : "-";
