@@ -378,6 +378,51 @@
       margin: 0 auto;
     }
 
+    /* ================= ตกแต่งหน้าต่างลาแทนของแอดมิน ================= */
+    .leave-modal-card {
+      max-width: 440px;
+      border-top: 6px solid #dc2626;
+      animation: modalPopIn .18s ease-out;
+    }
+
+    @keyframes modalPopIn {
+      from { opacity: 0; transform: scale(0.95) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .leave-modal-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #fee2e2;
+    }
+
+    .leave-modal-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #fee2e2;
+      color: #dc2626;
+      font-size: 20px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .leave-modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .leave-modal-actions button {
+      min-height: 44px;
+    }
+
     /* ================= หน้าแอดมิน ================= */
     .admin-auth-box {
       position: relative;
@@ -950,6 +995,41 @@
       </div>
     </div>
 
+    <!-- หน้าต่างบันทึกการลาแทนสำหรับแอดมิน -->
+    <div id="adminLeaveModal" class="sign-modal-backdrop no-print" role="dialog" aria-modal="true">
+      <div class="sign-sheet-card leave-modal-card">
+        <div class="leave-modal-head">
+          <div class="leave-modal-icon">!</div>
+          <div>
+            <h3 class="sign-sheet-title" style="color:#991b1b;">บันทึกการลาแทนพนักงาน</h3>
+            <div class="sign-sheet-sub" id="adminLeaveEmpInfo">-</div>
+          </div>
+        </div>
+
+        <div class="chip-group" style="margin: 14px 0 10px;">
+          <button type="button" class="chip-btn" onclick="setAdminLeaveReason('ลาป่วย')">ลาป่วย</button>
+          <button type="button" class="chip-btn" onclick="setAdminLeaveReason('ลากิจส่วนตัว')">ลากิจส่วนตัว</button>
+          <button type="button" class="chip-btn" onclick="setAdminLeaveReason('ไปราชการ / ปฏิบัติงานนอกพื้นที่')">ไปราชการ / นอกพื้นที่</button>
+        </div>
+
+        <label class="field-label" for="adminLeaveReasonInput">เหตุผลการลาเพิ่มเติม</label>
+        <input
+          type="text"
+          id="adminLeaveReasonInput"
+          class="input-field"
+          placeholder="ระบุเหตุผลการลา เช่น ลาป่วย, ลากิจส่วนตัว..."
+          onkeydown="if(event.key==='Enter') confirmAdminLeave()"
+        />
+
+        <div class="leave-modal-actions">
+          <button type="button" class="btn-outline" onclick="closeAdminLeaveModal()">ยกเลิก</button>
+          <button type="button" class="btn-purple" style="background:#dc2626;" onclick="confirmAdminLeave()">
+            ยืนยันบันทึกการลา
+          </button>
+        </div>
+      </div>
+    </div>
+
     <!-- 2. หน้าแอดมิน -->
     <section id="adminView" class="view-section">
       <!-- 2.1 หน้าเข้าสู่ระบบแอดมิน -->
@@ -1132,6 +1212,7 @@
     let attendanceLogs = attendanceArchive[selectedReportDate] || {};
     let activeEmpKey = getInitialEmpKey();
     let isAdminLoggedIn = false;
+    let pendingLeaveEmpKey = null;
 
     let isDrawing = false;
     let hasSigned = false;
@@ -1694,17 +1775,39 @@
 
     function adminLeaveFor(empKey) {
       const emp = employees.find((e) => e.key === empKey);
-      const reason = prompt(`ระบุเหตุผลการลาแทน "${emp.name}" (เช่น ลาป่วย / ลากิจส่วนตัว / ไปราชการ):`, "ลาป่วย");
-      if (reason === null) return;
-      const clean = reason.trim() || "ลางาน (เจ้าหน้าที่บันทึกแทน)";
+      if (!emp) return;
 
-      attendanceLogs[empKey] = {
+      pendingLeaveEmpKey = empKey;
+      document.getElementById("adminLeaveEmpInfo").textContent = `${emp.name} • ${emp.dept}`;
+      document.getElementById("adminLeaveReasonInput").value = "ลาป่วย";
+      document.getElementById("adminLeaveModal").classList.add("show");
+      setTimeout(() => document.getElementById("adminLeaveReasonInput").focus(), 100);
+    }
+
+    function setAdminLeaveReason(text) {
+      const input = document.getElementById("adminLeaveReasonInput");
+      input.value = text;
+      input.focus();
+    }
+
+    function closeAdminLeaveModal() {
+      pendingLeaveEmpKey = null;
+      document.getElementById("adminLeaveModal").classList.remove("show");
+    }
+
+    function confirmAdminLeave() {
+      if (!pendingLeaveEmpKey) return;
+      const input = document.getElementById("adminLeaveReasonInput");
+      const clean = input.value.trim() || "ลางาน (เจ้าหน้าที่บันทึกแทน)";
+
+      attendanceLogs[pendingLeaveEmpKey] = {
         time: "-",
         status: "ลา",
         signature: "",
         note: `${clean} (แอดมินบันทึกแทน)`
       };
-      saveAttendanceLogs(empKey);
+      saveAttendanceLogs(pendingLeaveEmpKey);
+      closeAdminLeaveModal();
       renderAdminTable();
     }
 
